@@ -212,9 +212,13 @@
   </style>
 </head>
 <body>
-  <img src="banner-1.png" alt="K-서예 · 원당 김제운 갤러리" style="width:100%; max-width:900px; display:block; margin:16px auto;">
+<div id="gate-screen" style="width:100%; max-width:720px; margin:40px auto; text-align:center;">
+  <img src="banner-1.png" alt="K-서예 · 원당 김제운 갤러리" onclick="openGallery()" style="width:100%; display:block; margin:0 auto; cursor:pointer; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+  <button type="button" onclick="openGallery()" style="margin-top:18px; padding:12px 28px; font-size:16px; cursor:pointer; border:none; border-radius:8px; background:#5a2d1b; color:#fff;">대문 열고 갤러리 들어가기</button>
+</div>
+ 
 
-  <div class="main-card">
+  <div class="main-card"id="gallery-card"style="display:none;">
     <div class="top-lang-bar">
       <button type="button" class="lang-badge active" data-lang="ko" onclick="setActiveLang('ko', this)">한</button>
       <button type="button" class="lang-badge" data-lang="en" onclick="setActiveLang('en', this)">EN</button>
@@ -346,5 +350,12 @@
       document.getElementById('artistBio').textContent = t.artistBio;
     }
   </script>
+    <script>
+  function openGallery() {
+    document.getElementById("gate-screen").style.display = "none";
+    document.getElementById("gallery-card").style.display = "block";
+  }
+</script>
+
 </body>
 </html>
