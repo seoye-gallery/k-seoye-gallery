@@ -353,55 +353,7 @@
     document.getElementById("gallery-card").style.display = "block";
   }
 </script>
-<script>
-(function () {
-  const form = document.getElementById("seoyeInquiryForm");
-  const statusEl = document.getElementById("inqStatus");
-  const submitBtn = document.getElementById("inqSubmitBtn");
-  if (!form) return;
 
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "전송 중...";
-    }
-    if (statusEl) {
-      statusEl.style.color = "#444";
-      statusEl.textContent = "문의를 전송하고 있습니다...";
-    }
-
-    try {
-      const formData = new FormData(form);
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        form.reset();
-        if (statusEl) {
-          statusEl.style.color = "#1f6e43";
-          statusEl.textContent = "문의가 정상적으로 접수되었습니다. 확인 후 연락드리겠습니다.";
-        }
-      } else {
-        throw new Error(data.message || "전송 실패");
-      }
-    } catch (err) {
-      if (statusEl) {
-        statusEl.style.color = "#b42318";
-        statusEl.textContent = "전송 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.";
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "문의 보내기";
-      }
-    }
-  });
-})();
-</script>
 
 </body>
 </html>
