@@ -5,97 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>작품 15 : 화개화사 운권운서 (花開花謝 雲卷雲舒) - 원당 김제운 작품 갤러리</title>
     <link rel="stylesheet" href="style.css">
-    <div id="inquiryBox15" style="margin-top: 24px; padding: 20px; border: 1px solid #d8d2c7; border-radius: 10px; background: #faf8f4; text-align: left; max-width: 680px; width: 100%;">
-  <h4 style="margin: 0 0 12px; font-size: 16px; color: #222;">작품 15 (화개화사 운권운서) 소장 및 문의</h4>
-  <form id="detail15InquiryForm" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="67f999ea-2017-4c66-b0e6-1264020eb98f">
-    <input type="hidden" name="subject" value="[K-서예 갤러리] 작품 15 (화개화사 운권운서) 문의">
-    <input type="hidden" name="from_name" value="K-서예 갤러리">
-    <input type="hidden" name="artwork" value="작품 15 (화개화사 운권운서)">
-    <input type="checkbox" name="botcheck" style="display: none;">
-
-    <div style="margin-bottom: 10px;">
-      <label for="d15Name" style="display: block; font-size: 13px; margin-bottom: 4px; color: #333;">이름 *</label>
-      <input id="d15Name" type="text" name="name" required placeholder="성함을 입력하세요"
-        style="width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #fff;">
-    </div>
-
-    <div style="margin-bottom: 10px;">
-      <label for="d15Contact" style="display: block; font-size: 13px; margin-bottom: 4px; color: #333;">연락처 (이메일 또는 전화번호) *</label>
-      <input id="d15Contact" type="text" name="contact" required placeholder="예: 010-0000-0000 또는 example@gmail.com"
-        style="width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #fff;">
-    </div>
-
-    <div style="margin-bottom: 10px;">
-      <label for="d15Message" style="display: block; font-size: 13px; margin-bottom: 4px; color: #333;">문의 내용 *</label>
-      <textarea id="d15Message" name="message" rows="4" required placeholder="작품 15 (화개화사 운권운서)에 대해 문의하실 내용을 적어주세요."
-        style="width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #fff; resize: vertical;"></textarea>
-    </div>
-
-    <div style="margin-bottom: 12px; font-size: 12px; color: #555; line-height: 1.5;">
-      <label style="display: flex; align-items: flex-start; gap: 6px; cursor: pointer;">
-        <input type="checkbox" name="privacy_agree" value="동의함" required style="margin-top: 3px;">
-        <span><strong>개인정보 수집·이용 동의:</strong> 문의 응대 목적으로 이름, 연락처, 문의 내용을 수집하며 응대 완료 후 보관 방침에 따라 처리하는 데 동의합니다.</span>
-      </label>
-    </div>
-
-    <button type="submit" id="d15SubmitBtn"
-      style="padding: 10px 18px; border: none; border-radius: 6px; background: #8b2626; color: #fff; font-size: 14px; cursor: pointer;">
-      문의 보내기
-    </button>
-    <p id="d15Status" style="margin-top: 8px; font-size: 13px; color: #2b593f;"></p>
-  </form>
-</div>
-
-<script>
-(function () {
-  const form = document.getElementById("detail15InquiryForm");
-  const statusEl = document.getElementById("d15Status");
-  const submitBtn = document.getElementById("d15SubmitBtn");
-  if (!form) return;
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "전송 중...";
-    }
-    if (statusEl) {
-      statusEl.style.color = "#444";
-      statusEl.textContent = "문의를 전송하고 있습니다...";
-    }
-
-    try {
-      const formData = new FormData(form);
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        form.reset();
-        if (statusEl) {
-          statusEl.style.color = "#1f6e43";
-          statusEl.textContent = "문의가 정상적으로 접수되었습니다. 확인 후 연락드리겠습니다.";
-        }
-      } else {
-        throw new Error(data.message || "전송 실패");
-      }
-    } catch (err) {
-      if (statusEl) {
-        statusEl.style.color = "#b42318";
-        statusEl.textContent = "전송 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.";
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "문의 보내기";
-      }
-    }
-  });
-})();
-</script>
+  
 
 </head>
 <body>
@@ -155,6 +65,7 @@
         <!-- 하단 나란한 버튼 영역 -->
         <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px; margin-bottom: 40px;">
             <a href="gallery.html" style="display: inline-block; padding: 12px 28px; background-color: #333; color: white; text-decoration: none; border-radius: 5px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">← 작품 목록으로</a>
+        </div>
 <div id="inquiryBox15" style="margin-top: 24px; padding: 20px; border: 1px solid #d8d2c7; border-radius: 10px; background: #faf8f4; text-align: left; max-width: 680px; width: 100%;">
   <h4 style="margin: 0 0 12px; font-size: 16px; color: #222;">작품 15 (화개화사 운권운서) 소장 및 문의</h4>
   <form id="detail15InquiryForm" action="https://api.web3forms.com/submit" method="POST">
